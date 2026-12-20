@@ -1,0 +1,433 @@
+/* B-Side
+   Two colors only. Dark mode swaps them.
+   The song strip on every card is always the inverse of the card. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --fg: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #ffffff;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 4px solid var(--fg);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 8vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.text-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Composer */
+
+.composer {
+  margin-top: 2rem;
+}
+
+textarea,
+input[type="text"],
+input[type="datetime-local"] {
+  width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+textarea {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  resize: vertical;
+  min-height: 7rem;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--fg);
+  opacity: 0.5;
+}
+
+.counter {
+  margin: 0.35rem 0 1.25rem;
+  font-size: 0.8rem;
+  text-align: right;
+  opacity: 0.6;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 36rem) {
+  .row { grid-template-columns: 2fr 1fr; }
+}
+
+.field label,
+.seal-options label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.capsule {
+  margin-top: 1.25rem;
+  border: 2px solid var(--fg);
+  padding: 0.85rem 0.75rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 2px solid var(--fg);
+  background: var(--bg);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.check input::after {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--fg);
+  transform: scale(0);
+  transition: transform 0.1s ease-out;
+}
+
+.check input:checked::after { transform: scale(1); }
+
+.seal-options { margin-top: 0.9rem; }
+
+.hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.error {
+  min-height: 1.25rem;
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+button.primary {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+button.primary:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Feed */
+
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--fg);
+}
+
+.feed-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.filters { display: flex; }
+
+.filter {
+  padding: 0.3rem 0.8rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  margin-left: -2px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.empty {
+  padding: 2rem 1rem;
+  border: 2px dashed var(--fg);
+  text-align: center;
+}
+
+/* Card */
+
+.card {
+  border: 2px solid var(--fg);
+}
+
+.card-body {
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.thought {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Sealed state: the body itself becomes the inverse block */
+
+.card.sealed .card-body {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.sealed-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.sealed-time {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+}
+
+.sealed-time strong { font-weight: 700; }
+
+.opened-tag {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Song strip: always the inverse of the card */
+
+.song {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.card.sealed .song {
+  background: var(--bg);
+  color: var(--fg);
+  border-top: 2px solid var(--fg);
+}
+
+.song-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.song-title {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-source {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.song-btn,
+.song a.song-btn {
+  flex: none;
+  padding: 0.35rem 0.9rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--bg);
+  border-radius: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.song-btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.song :focus-visible {
+  outline-color: var(--bg);
+}
+
+.player {
+  border-top: 2px solid var(--fg);
+  background: var(--bg);
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.player .yt { aspect-ratio: 16 / 9; height: auto; }
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.4rem 1.25rem;
+  border-top: 2px solid var(--fg);
+}
+
+.card-actions .text-btn { font-size: 0.8rem; opacity: 0.7; }
+.card-actions .text-btn:hover { opacity: 1; }
+
+/* Footer */
+
+.foot {
+  margin-top: 3rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.foot p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
